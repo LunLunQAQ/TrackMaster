@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  軌道調度大師 Track Master — Maven 專案設定
+  NetBeans：File → Open Project → 選這個資料夾 → Run Project（F6）
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>tku.im.g9</groupId>
+    <artifactId>TrackMaster</artifactId>
+    <version>1.0</version>
+    <packaging>jar</packaging>
+    <name>TrackMaster 軌道調度大師</name>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- 只用到 Java 8 語法，JDK 8 ~ 21 都能編譯，之後也能用 CheerpJ 放上網頁 -->
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <!-- 主程式類別（NetBeans 的 Run 與 mvn exec:java 都會用到） -->
+        <exec.mainClass>TrackMaster</exec.mainClass>
+    </properties>
+
+    <build>
+        <plugins>
+            <!-- 打包成可以直接執行的 jar：java -jar target/TrackMaster-1.0.jar -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>TrackMaster</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
